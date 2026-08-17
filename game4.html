@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 4: White House Escape | PresidentWise</title>
+  <meta name="description" content="Race the clock to match presidents with their terms and landmark events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/game4.css">
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="container g4-nav"><a href="index.html" class="brand">
+        <div class="brand-icon">🏛️</div><span>President<span style="color:var(--accent-gold)">Wise</span></span>
+      </a>
+      <div class="nav-actions"><a href="index.html" class="back-link">← Back to Hub</a><button class="icon-btn"
+          id="theme-toggle" aria-label="Toggle theme"><span id="theme-icon">🌙</span></button></div>
+    </div>
+  </header>
+  <main class="container g4-main">
+    <section class="g4-header">
+      <div><span class="g4-kicker">Game 04 · Escape room</span>
+        <h1>White House Lockdown 🔐</h1>
+        <p>Match every president to a term card and a key policy or event before the archive locks.</p>
+      </div>
+      <div class="g4-header-controls">
+        <div class="g4-timer" id="timer" aria-live="polite"><span>TIME LEFT</span><strong>01:00</strong></div>
+      </div>
+    </section>
+    <section class="g4-rules"><strong>How to escape:</strong> Press Start. Drag or click cards into any matching-type
+      slot, rearrange them freely, then press <em>Escape</em> when every box is filled.</section>
+    <section class="g4-board" id="board" aria-label="President matching boxes">
+      <div class="g4-board-placeholder">The archive is sealed. Press Start to reveal four presidential dossiers.</div>
+    </section>
+    <section class="g4-card-trays" aria-label="Matching cards">
+      <div class="g4-tray">
+        <div class="g4-tray-heading"><span>⌛</span>
+          <div>
+            <h2>Term cards</h2>
+            <p>Match each presidency.</p>
+          </div>
+        </div>
+        <div class="g4-cards" id="termCards"></div>
+      </div>
+      <div class="g4-tray">
+        <div class="g4-tray-heading"><span>📜</span>
+          <div>
+            <h2>Key policy & event cards</h2>
+            <p>Match each administration.</p>
+          </div>
+        </div>
+        <div class="g4-cards" id="eventCards"></div>
+      </div>
+    </section>
+    <p class="g4-feedback" id="feedback" aria-live="polite"></p>
+    <div class="g4-actions" aria-label="Game controls">
+      <button class="g4-start" id="startButton">▶ Start 60-Second Escape</button>
+      <button class="g4-escape" id="escapeButton" hidden disabled>🔓 Escape</button>
+      <button class="g4-reset" id="resetButton" hidden>↻ New Room</button>
+      <button class="g4-tell" id="tellButton" hidden>💡 Tell Me!</button>
+    </div>
+  </main>
+  <div class="g4-modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="g4-modal">
+      <div class="g4-result-icon" id="resultIcon"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <div class="g4-result-score" id="resultScore"></div><button class="g4-start" id="playAgainButton">Try Another
+        Room</button><a class="btn btn-secondary" href="index.html">Back to Hub</a>
+    </div>
+  </div>
+  <div class="g4-tell-backdrop" id="tellModal" role="dialog" aria-modal="true" aria-labelledby="tellTitle">
+    <section class="g4-tell-modal">
+      <div class="g4-tell-modal-header"><div><span>Answer reveal</span><h2 id="tellTitle">Your term matches</h2></div><button class="g4-tell-close" id="closeTellModal" type="button" aria-label="Close answer reveal">×</button></div>
+      <div class="g4-tell-column-labels"><span>President</span><span>Your year</span><span>Correct year</span><span>Result</span></div>
+      <div class="g4-tell-results" id="tellResults"></div>
+      <button class="g4-reset" id="tellNewRoomButton" type="button">↻ New Room</button>
+    </section>
+  </div>
+  <script type="module" src="js/game4.js"></script>
+</body>
+
+</html>

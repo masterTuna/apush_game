@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All 46 US Presidents Reference & Review | PresidentWise</title>
+  <meta name="description" content="Complete reference database of all 46 US presidents with dates, terms, unexpected events, and major historical milestones.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/presidents.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="brand" id="brand-logo">
+        <div class="brand-icon">🏛️</div>
+        <span>President<span style="color:var(--accent-gold)">Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary" style="font-size:0.85rem; padding:0.45rem 1rem;">← Back to Hub</a>
+        <a href="game1.html" class="btn btn-primary" style="font-size:0.85rem; padding:0.45rem 1rem;">🎮 Play Game 1</a>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="review-hero">
+      <div class="hero-pill" style="margin-bottom:1rem;">
+        📚 Complete Historical Dataset & Study Guide
+      </div>
+      <h1>All 46 US Presidents</h1>
+      <p>
+        Explore the full chronological record of every US president: tenure dates, terms served, unexpected events, and major historical milestones.
+      </p>
+    </section>
+
+    <!-- Controls Bar (Live Search & Filter Badges) -->
+    <section class="review-controls-bar">
+      <div class="search-box-wrapper">
+        <span class="search-icon-inside">🔍</span>
+        <input 
+          type="text" 
+          id="searchPresidents" 
+          class="search-input" 
+          placeholder="Search by president name, event, or war..." 
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-btn active" data-filter="all">All Presidents</button>
+        <button class="filter-btn" data-filter="unexpected">Notable Events Only ⚡</button>
+        <button class="filter-btn" data-filter="multi-term">2+ Terms</button>
+        <button class="filter-btn" data-filter="single-term">1 Term</button>
+      </div>
+
+      <div id="visibleCountBadge" style="font-size:0.85rem; font-weight:700; color:var(--text-muted);">
+        Showing 46 of 46
+      </div>
+    </section>
+
+    <!-- Presidents Grid -->
+    <div class="presidents-review-grid" id="presidentsGrid">
+      <!-- Dynamically generated president cards via js/presidents-review.js -->
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>PresidentWise • Interactive US Presidential Education & Games</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/presidents-review.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 2: Try the Luck | PresidentWise</title>
+  <meta name="description" content="Test your presidential memory with 5 random presidents: fill in name, terms, from year, and to year with instant box-by-box checking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/game1.css">
+  <link rel="stylesheet" href="styles/game2.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="brand" id="brand-logo">
+        <div class="brand-icon">🏛️</div>
+        <span>President<span style="color:var(--accent-gold)">Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="back-link">← Back to Hub</a>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Game Header -->
+    <section class="game-header">
+      <div class="game-header-top">
+        <div class="game-title-group">
+          <span style="color:var(--accent-gold); font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em;">Game 02</span>
+          <h1>Try the Luck 🍀</h1>
+        </div>
+        <div class="game-top-actions">
+          <button class="btn-new-round" id="btnNewRoundTop">🎲 Next 5 Presidents</button>
+          <button class="btn-check-main" id="btnCheckTop">
+            <span>✓ Check Answers</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instructions banner -->
+      <div class="game-instructions-card">
+        <div class="instruction-text">
+          🎯 <strong>How to play:</strong> 5 random presidents are selected. Fill in <strong>Name</strong>, <strong>Terms</strong>, <strong>From Year</strong>, and <strong>To Year</strong> for each row. Use the floating <strong>💡 Hint</strong> for name initials or <strong>👁️ Show Me</strong> to reveal a row. Hit <strong>Check Answers</strong> to see each box graded!
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Table Section (5 Rows) -->
+    <div class="game2-table-container">
+      <table class="game2-table" id="game2Table">
+        <thead>
+          <tr>
+            <th class="col-g2-num">Order #</th>
+            <th class="col-g2-name">President Name</th>
+            <th class="col-g2-terms">Terms</th>
+            <th class="col-g2-from">From (Year)</th>
+            <th class="col-g2-to">To (Year)</th>
+            <th class="col-g2-status">Result</th>
+          </tr>
+        </thead>
+        <tbody id="game2TableBody">
+          <!-- 5 random president rows rendered dynamically via js/game2.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="game2-bottom-actions">
+      <a href="index.html" class="btn btn-secondary">← Back to Hub</a>
+      <button class="btn-new-round" id="btnNewRoundBottom">🎲 Next 5 Presidents</button>
+      <button class="btn-check-main" id="btnCheckBottom" style="padding: 0.85rem 2.2rem;">
+        <span>✓ Check Answers</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Results Modal -->
+  <div class="results-modal-backdrop" id="resultsModalBackdrop">
+    <div class="results-square-card" id="resultsSquareCard">
+      <div class="results-icon" id="modalResultsIcon">🏆</div>
+      <h2 class="results-title" id="modalResultsTitle">Score Summary</h2>
+      <div class="results-score-pill" id="modalScorePill">Score: 0% Accuracy</div>
+
+      <!-- 2-Column Summary Grid -->
+      <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 1.75rem;">
+        <div class="stat-box stat-box-correct">
+          <span class="stat-value" id="modalBoxesCorrect">0 / 20</span>
+          <span class="stat-label">Boxes Correct</span>
+        </div>
+        <div class="stat-box stat-box-showme">
+          <span class="stat-value" id="modalPerfectPresidents">0 / 5</span>
+          <span class="stat-label">Perfect Presidents</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeResultsModal()" style="width:100%;">
+          Review Answers On Table
+        </button>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+          <button class="btn-new-round" onclick="generateNew5PresidentsRound()" style="font-size:0.9rem; padding:0.65rem;">
+            Play Next 5
+          </button>
+          <a href="index.html" class="btn btn-secondary">
+            Back to Hub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Hint / Show Me Toolbar (same as Game 1) -->
+  <div class="floating-toolbar-container">
+    <div class="floating-toolbar" id="g2FloatingToolbar">
+      <div class="toolbar-info">
+        <span class="toolbar-active-badge" id="g2ActiveRowBadge">Row —</span>
+        <span>Quick Actions:</span>
+      </div>
+      <button class="btn-toolbar btn-toolbar-hint" id="g2BtnHint" title="Show initials hint for active row">
+        <span>💡 Hint (Initials)</span>
+      </button>
+      <button class="btn-toolbar btn-toolbar-show" id="g2BtnShow" title="Reveal all answers for active row">
+        <span>👁️ Show Me</span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>PresidentWise • Try the Luck — 5 random presidents every round</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/game2.js"></script>
+</body>
+</html>

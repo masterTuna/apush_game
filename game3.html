@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 3: Deal the Deck | PresidentWise</title>
+  <meta name="description" content="Deal five presidential cards and arrange them in chronological order.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/game3.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="brand"><div class="brand-icon">🏛️</div><span>President<span style="color:var(--accent-gold)">Wise</span></span></a>
+      <div class="nav-actions"><a href="index.html" class="back-link">← Back to Hub</a><button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"><span id="theme-icon">🌙</span></button></div>
+    </div>
+  </header>
+
+  <main class="container g3-main">
+    <section class="g3-header">
+      <div class="g3-header-top">
+        <div class="g3-title-group"><span style="color:var(--accent-gold);font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em">Game 03</span><h1>Deal the Deck 🃏</h1></div>
+      </div>
+      <div class="g3-instructions-card">🎯 <strong>How to play:</strong> Deal five presidents, then place them from <strong>earliest to latest</strong> across the numbered hand slots. Click a filled slot to select it, then another filled slot to swap the two cards.</div>
+    </section>
+
+    <section class="g3-gameplay-area">
+      <div class="g3-left-column">
+        <div class="g3-deck-area">
+          <div class="g3-deck-counters"><span class="g3-counter-pill active" id="dealCounter">0 / 5 dealt</span><span class="g3-counter-pill" id="gameStatus">Ready to deal</span></div>
+          <button class="g3-deal-btn" id="dealButton">▶ Start</button>
+        </div>
+        <div class="g3-dealt-zone" id="dealtZone"><div class="g3-dealt-empty">Your next presidential card will appear here.</div></div>
+        <section class="g3-hand-section"><h2 class="g3-hand-title">Your timeline hand — earliest → latest</h2><div class="g3-hand-grid" id="handGrid" aria-label="Five chronological hand slots"></div><div class="g3-swap-banner" id="swapBanner">Select another card to swap it with your highlighted card.</div></section>
+      </div>
+      <aside class="g3-facts-panel" id="factsPanel" aria-live="polite"><div id="factsContent"></div></aside>
+    </section>
+  </main>
+
+  <button class="g3-hint-button" id="hintButton" disabled aria-live="polite">💡 Hint</button>
+  <div class="g3-hint-toast" id="hintToast" role="status"></div>
+
+  <div class="g3-result-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="g3-result-card"><div class="g3-result-icon" id="resultIcon"></div><h2 class="g3-result-title" id="resultTitle"></h2><p class="g3-result-subtitle" id="resultSubtitle"></p><div class="g3-result-sequence" id="resultSequence"></div><div class="g3-result-actions"><button class="g3-btn-play-again" id="playAgainButton">Play Again</button><a class="btn btn-secondary" href="index.html">Back to Hub</a></div></div>
+  </div>
+  <script type="module" src="js/game3.js"></script>
+</body>
+</html>

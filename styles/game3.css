@@ -1,0 +1,149 @@
+/* ─────────────────────────────────────────────
+   Game 3 — Deal the Deck: Chronological Order
+   ───────────────────────────────────────────── */
+
+.g3-main { flex: 1; padding-bottom: 6rem; }
+
+/* ── Game Header ── */
+.g3-header { padding: 2rem 0 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.g3-header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.g3-title-group h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.g3-instructions-card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 1rem 1.5rem; backdrop-filter: blur(12px); font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ── Main Gameplay Area ── */
+.g3-gameplay-area { display: grid; grid-template-columns: 1fr 290px; gap: 2rem; align-items: start; margin: 1.5rem 0; }
+.g3-left-column { display: flex; flex-direction: column; gap: 2rem; }
+
+/* ── Deck Area ── */
+.g3-deck-area { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding: 1rem 0; }
+.g3-deck-counters { display: flex; gap: 1.25rem; align-items: center; }
+.g3-counter-pill { padding: 0.3rem 1rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border-card); color: var(--text-muted); backdrop-filter: blur(8px); }
+.g3-counter-pill.active { color: var(--accent-gold); border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.1); }
+
+/* Deck Stack Visual */
+.g3-deck-stack { position: relative; width: 140px; height: 200px; cursor: default; }
+.g3-deck-stack-layer { position: absolute; width: 128px; height: 180px; border-radius: 14px; border: 2px solid var(--border-card); background: linear-gradient(145deg, rgba(30,40,70,0.9), rgba(15,20,40,0.95)); }
+.g3-deck-stack-layer:nth-child(1) { bottom: 8px; left: 6px; transform: rotate(4deg); opacity: 0.4; }
+.g3-deck-stack-layer:nth-child(2) { bottom: 5px; left: 3px; transform: rotate(2deg); opacity: 0.6; }
+.g3-deck-stack-layer:nth-child(3) { bottom: 2px; left: 1px; transform: rotate(0.5deg); opacity: 0.8; }
+.g3-deck-top { position: absolute; bottom: 0; left: 0; width: 128px; height: 180px; border-radius: 14px; background: linear-gradient(145deg, #1e2d4d, #0d1628); border: 2px solid rgba(147,197,253,0.25); box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
+.g3-deck-top .deck-icon { font-size: 2.2rem; filter: drop-shadow(0 0 12px rgba(245,158,11,0.5)); }
+.g3-deck-top .deck-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
+
+/* Deal Button */
+.g3-deal-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.85rem 2rem; border-radius: var(--radius-full); border: none; font-weight: 800; font-size: 1rem; cursor: pointer; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); font-family: var(--font-primary); background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 6px 24px rgba(245,158,11,0.45); letter-spacing: 0.01em; }
+.g3-deal-btn:hover:not(:disabled) { transform: translateY(-3px) scale(1.04); box-shadow: 0 12px 32px rgba(245,158,11,0.65); }
+.g3-deal-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.g3-deal-btn.phase-showhand { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 6px 24px rgba(16,185,129,0.45); }
+.g3-deal-btn.phase-showhand:hover:not(:disabled) { box-shadow: 0 12px 32px rgba(16,185,129,0.65); }
+
+/* Dealt Zone */
+.g3-dealt-zone { min-height: 240px; display: flex; align-items: center; justify-content: center; }
+.g3-dealt-empty { color: var(--text-dim); font-size: 0.9rem; text-align: center; padding: 2rem; border: 2px dashed var(--border-card); border-radius: var(--radius-xl); width: 100%; }
+
+/* ── President Card ── */
+.pres-card { width: 160px; height: 224px; position: relative; perspective: 900px; flex-shrink: 0; }
+.pres-card-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.pres-card.flipped .pres-card-inner { transform: rotateY(180deg); }
+.pres-card-face, .pres-card-back { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pres-card-back { background: linear-gradient(145deg, #1e2d4d, #0d1628); border: 2px solid rgba(147,197,253,0.2); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+.pres-card-face { transform: rotateY(180deg); background: linear-gradient(160deg, #1a2744, #0f1c38); border: 2px solid rgba(245,158,11,0.35); box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06); display: flex; flex-direction: column; align-items: center; padding: 0.75rem 0.6rem 0.6rem; gap: 0.3rem; overflow: hidden; }
+.pres-card-number-badge { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-gold); background: rgba(245,158,11,0.15); padding: 0.2rem 0.55rem; border-radius: var(--radius-full); border: 1px solid rgba(245,158,11,0.35); align-self: flex-start; }
+.pres-card-avatar { font-size: 3.2rem; line-height: 1; flex: 1; display: flex; align-items: center; justify-content: center; }
+.pres-card-name { font-size: 0.72rem; font-weight: 700; color: var(--text-main); text-align: center; line-height: 1.3; word-break: break-word; }
+.pres-card-year { font-size: 0.62rem; color: var(--text-muted); font-weight: 600; }
+
+@keyframes cardDealIn {
+  from { opacity: 0; transform: translateX(-60px) rotate(-8deg) scale(0.85); }
+  to   { opacity: 1; transform: translateX(0) rotate(0deg) scale(1); }
+}
+.pres-card.dealing { animation: cardDealIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* ── Hand Slots Grid ── */
+.g3-hand-section { width: 100%; overflow-x: auto; padding: 0.25rem; }
+.g3-hand-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.85rem; }
+.g3-hand-grid { display: grid; grid-template-columns: repeat(5, minmax(140px, 1fr)); gap: 0.85rem; min-width: 760px; }
+
+.g3-slot { position: relative; aspect-ratio: 2/2.8; border-radius: 14px; border: 2px dashed var(--border-card); background: rgba(18,25,43,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; transition: all 0.2s ease; cursor: default; overflow: hidden; }
+.g3-slot.selectable { cursor: pointer; border-color: rgba(245,158,11,0.5); }
+.g3-slot.selectable:hover { background: rgba(245,158,11,0.08); transform: translateY(-2px); }
+@keyframes slotPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0); } 50% { box-shadow: 0 0 0 6px rgba(245,158,11,0.12); } }
+.g3-slot.selectable { animation: slotPulse 1.5s ease-in-out infinite; }
+.g3-slot.filled { border-style: solid; border-color: rgba(245,158,11,0.3); background: linear-gradient(160deg, rgba(26,39,68,0.85), rgba(15,28,56,0.9)); cursor: pointer; }
+.g3-slot.slot-selected-first { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.3) !important; animation: none !important; }
+.g3-slot.slot-result-correct { border-color: #10b981 !important; background: linear-gradient(160deg,rgba(16,60,40,0.7),rgba(4,40,30,0.8)) !important; box-shadow: 0 0 20px rgba(16,185,129,0.35) !important; animation: none !important; }
+.g3-slot.slot-result-wrong { border-color: #f43f5e !important; background: linear-gradient(160deg,rgba(60,16,30,0.7),rgba(40,4,20,0.8)) !important; box-shadow: 0 0 20px rgba(244,63,94,0.35) !important; animation: none !important; }
+
+.g3-slot-num { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.05em; }
+.g3-slot-empty-icon { font-size: 1.3rem; opacity: 0.25; }
+
+.g3-slot-card-mini { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0.4rem; gap: 0.15rem; }
+.g3-slot-mini-num { font-size: 0.78rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 0.04em; }
+.g3-slot-mini-avatar { font-size: 2.5rem; line-height: 1; }
+.g3-slot-mini-name { font-size: 0.78rem; font-weight: 700; color: var(--text-main); text-align: center; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.g3-slot-mini-year { font-size: 0.66rem; color: var(--text-muted); }
+.g3-slot-order-badge { position: absolute; top: 3px; right: 3px; font-size: 0.85rem; }
+.g3-swap-hint-badge { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(59,130,246,0.85); padding: 0.18rem; font-size: 0.5rem; text-align: center; font-weight: 700; color: #fff; }
+
+/* Swap instruction bar */
+.g3-swap-banner { padding: 0.6rem 1.25rem; border-radius: var(--radius-lg); background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: #60a5fa; font-size: 0.82rem; font-weight: 600; text-align: center; margin-top: 0.75rem; display: none; }
+.g3-swap-banner.visible { display: block; }
+
+/* ── AP Facts Panel ── */
+.g3-facts-panel { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-xl); padding: 1.5rem; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: var(--shadow-subtle); transform: translateX(40px); opacity: 0; transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.35s ease; position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow-y: auto; }
+.g3-facts-panel.visible { transform: translateX(0); opacity: 1; }
+
+.g3-facts-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-card); }
+.g3-facts-pres-name { font-size: 1rem; font-weight: 800; color: var(--text-main); line-height: 1.25; }
+.g3-facts-pres-meta { font-size: 0.75rem; color: var(--accent-gold); font-weight: 600; margin-top: 0.2rem; }
+.g3-facts-avatar { font-size: 2.4rem; flex-shrink: 0; }
+
+.g3-facts-section { margin-bottom: 1.1rem; }
+.g3-facts-section-title { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 0.5rem; }
+.g3-facts-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.g3-facts-list li { font-size: 0.78rem; color: var(--text-main); line-height: 1.4; padding: 0.35rem 0.6rem; background: rgba(255,255,255,0.04); border-radius: var(--radius-sm); border-left: 3px solid transparent; }
+.g3-facts-section.legislative .g3-facts-list li { border-left-color: #3b82f6; }
+.g3-facts-section.foreign .g3-facts-list li { border-left-color: #10b981; }
+.g3-facts-section.turning .g3-facts-list li { border-left-color: #f59e0b; }
+
+.g3-facts-unexpected { margin-top: 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-md); background: rgba(244,63,94,0.1); border: 1px solid rgba(244,63,94,0.3); font-size: 0.75rem; color: #fb7185; font-weight: 600; line-height: 1.4; }
+
+/* ── Result Modal ── */
+.g3-result-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.g3-result-backdrop.open { opacity: 1; pointer-events: all; }
+.g3-result-card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: var(--radius-xl); padding: 2.5rem 2rem; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,0.6); backdrop-filter: blur(24px); transform: scale(0.9); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.g3-result-backdrop.open .g3-result-card { transform: scale(1); }
+.g3-result-icon { font-size: 4.5rem; line-height: 1; margin-bottom: 1rem; animation: resultIconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both; }
+@keyframes resultIconBounce { from { transform: scale(0) rotate(-15deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+.g3-result-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.g3-result-title.win { color: #34d399; }
+.g3-result-title.lose { color: #f87171; }
+.g3-result-subtitle { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.75rem; line-height: 1.5; }
+
+.g3-result-sequence { display: flex; justify-content: center; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+.g3-result-seq-item { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.45rem 0.6rem; border-radius: var(--radius-sm); font-size: 0.65rem; font-weight: 700; min-width: 52px; }
+.g3-result-seq-item.correct { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); color: #34d399; }
+.g3-result-seq-item.wrong { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.35); color: #f87171; }
+.g3-result-seq-item .seq-avatar { font-size: 1.2rem; }
+
+.g3-result-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+.g3-btn-play-again { width: 100%; padding: 0.9rem; border-radius: var(--radius-full); border: none; font-weight: 800; font-size: 1rem; cursor: pointer; font-family: var(--font-primary); background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 6px 24px rgba(245,158,11,0.4); transition: all 0.2s ease; }
+.g3-btn-play-again:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,158,11,0.6); }
+
+/* Floating order-number hint */
+.g3-hint-button { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 500; border: 1px solid rgba(250,204,21,0.45); border-radius: var(--radius-full); padding: 0.78rem 1.15rem; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font: 800 0.9rem var(--font-primary); cursor: pointer; box-shadow: 0 8px 28px rgba(245,158,11,0.42); transition: transform var(--transition-fast), opacity var(--transition-fast); }
+.g3-hint-button:hover:not(:disabled) { transform: translateY(-3px); }
+.g3-hint-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.g3-hint-toast { position: fixed; right: 1.5rem; bottom: 5rem; z-index: 501; max-width: min(320px, calc(100vw - 3rem)); padding: 0.75rem 1rem; border: 1px solid rgba(250,204,21,0.4); border-radius: var(--radius-md); background: rgba(18,25,43,0.96); color: var(--text-main); font-size: 0.82rem; font-weight: 700; box-shadow: var(--shadow-subtle); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.g3-hint-toast.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .g3-gameplay-area { grid-template-columns: 1fr; }
+  .g3-facts-panel { position: static; max-height: none; transform: translateY(-20px); }
+  .g3-facts-panel.visible { transform: translateY(0); }
+}
+
+[data-theme="light"] .pres-card-face { background: linear-gradient(160deg, #e8f0ff, #d0dffe); border-color: rgba(245,158,11,0.4); }
+[data-theme="light"] .pres-card-back { background: linear-gradient(145deg, #c8d8f8, #a8c0f0); }
+[data-theme="light"] .g3-slot.filled { background: linear-gradient(160deg, rgba(200,220,255,0.7), rgba(180,205,250,0.8)); }

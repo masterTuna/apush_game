@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PresidentWise | US Presidential Games</title>
+  <meta name="description" content="Test your knowledge of all US presidents, their terms, historical events, and unexpected milestones with PresidentWise.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/landing.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="brand" id="brand-logo">
+        <div class="brand-icon">🏛️</div>
+        <span>President<span style="color:var(--accent-gold)">Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">
+          <span>🇺🇸</span> Explore All 46 US Presidents & Milestones
+        </div>
+        <h1 class="hero-title">
+          Master the White House <br>
+          <span class="gradient-text">One President at a Time</span>
+        </h1>
+        <p class="hero-subtitle">
+          Challenge your memory with interactive quizzes, chronological tables, dynamic hints, and historical trivia. Choose a game below to begin!
+        </p>
+      </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Select a Game</h2>
+            <p class="section-hint">Play solo or practice for speed and accuracy</p>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          
+          <!-- GAME 1: Presidents & Terms Table Quiz -->
+          <a href="game1.html" class="game-card" id="card-game-1">
+            <span class="game-card-badge badge-active">Active • Play Now</span>
+            
+            <div class="game-card-media">
+              <!-- Comic George Washington SVG Figure -->
+              <svg class="comic-figure-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glow Circle Background -->
+                <circle cx="100" cy="100" r="85" fill="#1E3A8A" fill-opacity="0.4"/>
+                <circle cx="100" cy="100" r="75" stroke="#3B82F6" stroke-width="3" stroke-dasharray="6 6"/>
+                
+                <!-- Colonial Blue Coat & Shoulders -->
+                <path d="M40 185 C45 140, 80 135, 100 135 C120 135, 155 140, 160 185 Z" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                <path d="M70 145 L100 185 L130 145" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+                <path d="M90 148 L100 165 L110 148" fill="#d97706"/>
+                <path d="M40 185 C45 155, 65 145, 78 142 L65 185 Z" fill="#2563eb"/>
+                <path d="M160 185 C155 155, 135 145, 122 142 L135 185 Z" fill="#2563eb"/>
+
+                <!-- Powdered Wig (George Washington) -->
+                <circle cx="65" cy="95" r="22" fill="#e2e8f0" stroke="#0f172a" stroke-width="3.5"/>
+                <circle cx="135" cy="95" r="22" fill="#e2e8f0" stroke="#0f172a" stroke-width="3.5"/>
+                <circle cx="60" cy="115" r="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="140" cy="115" r="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+                <path d="M60 85 C60 50, 140 50, 140 85 C140 60, 60 60, 60 85 Z" fill="#f1f5f9" stroke="#0f172a" stroke-width="3.5"/>
+
+                <!-- Face -->
+                <ellipse cx="100" cy="100" rx="36" ry="42" fill="#fde68a" stroke="#0f172a" stroke-width="3.5"/>
+                
+                <!-- Cheerful Comic Rosy Cheeks -->
+                <ellipse cx="78" cy="112" rx="7" ry="4" fill="#f87171" fill-opacity="0.6"/>
+                <ellipse cx="122" cy="112" rx="7" ry="4" fill="#f87171" fill-opacity="0.6"/>
+
+                <!-- Comic Eyes -->
+                <ellipse cx="84" cy="94" rx="5" ry="7" fill="#0f172a"/>
+                <ellipse cx="116" cy="94" rx="5" ry="7" fill="#0f172a"/>
+                <circle cx="82" cy="92" r="2" fill="#ffffff"/>
+                <circle cx="114" cy="92" r="2" fill="#ffffff"/>
+
+                <!-- Eyebrows -->
+                <path d="M78 82 C82 80, 90 82, 92 84" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M122 82 C118 80, 110 82, 108 84" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Cute Smile -->
+                <path d="M88 116 C95 125, 105 125, 112 116" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                
+                <!-- Quill Pen & Parchment in Hand -->
+                <g transform="translate(130, 110) rotate(15)">
+                  <!-- Scroll -->
+                  <rect x="0" y="10" width="28" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                  <line x1="5" y1="18" x2="23" y2="18" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="5" y1="26" x2="23" y2="26" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="5" y1="34" x2="16" y2="34" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Feather Quill -->
+                  <path d="M22 0 C28 5, 25 20, 18 30 L16 35 L17 28 C20 20, 20 10, 22 0 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                  <!-- Checkmark on scroll -->
+                  <path d="M8 35 L12 39 L20 30" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </g>
+              </svg>
+              <div class="comic-bubble">📜 No. 1 • 2 Terms</div>
+            </div>
+
+            <div class="game-card-body">
+              <div class="game-card-number">Game 01</div>
+              <h3 class="game-card-title">Presidents & Terms Table Quiz</h3>
+              <p class="game-card-desc">
+                Fill in all 46 US presidents and their total terms. Built-in interactive initials hints, instant "Show Me", and smart error checking.
+              </p>
+              <div class="game-card-footer">
+                <span class="card-action-btn btn-start-game">
+                  <span>Start Table Quiz</span> ➔
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- GAME 2: 5 Presidents Flash Challenge -->
+          <a href="game2.html" class="game-card" id="card-game-2">
+            <span class="game-card-badge badge-active">Active • Play Now</span>
+            
+            <div class="game-card-media">
+              <!-- Comic Abraham Lincoln SVG Figure -->
+              <svg class="comic-figure-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glow Circle -->
+                <circle cx="100" cy="100" r="85" fill="#78350F" fill-opacity="0.3"/>
+                <circle cx="100" cy="100" r="75" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 6"/>
+
+                <!-- Lincoln Tall Stovepipe Hat -->
+                <rect x="75" y="16" width="50" height="60" rx="3" fill="#1e1e24" stroke="#0f172a" stroke-width="3.5"/>
+                <ellipse cx="100" cy="76" rx="42" ry="7" fill="#1e1e24" stroke="#0f172a" stroke-width="3.5"/>
+                <rect x="75" y="60" width="50" height="10" fill="#dc2626"/>
+
+                <!-- Lincoln Suit / Coat -->
+                <path d="M45 185 C50 145, 80 140, 100 140 C120 140, 150 145, 155 185 Z" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+                <path d="M85 145 L100 185 L115 145" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+                <!-- Bowtie -->
+                <path d="M90 148 L110 148 L100 156 Z" fill="#0f172a"/>
+                <circle cx="100" cy="151" r="3" fill="#0f172a"/>
+
+                <!-- Face -->
+                <path d="M68 85 C68 75, 132 75, 132 85 C132 120, 120 140, 100 142 C80 140, 68 120, 68 85 Z" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5"/>
+
+                <!-- Lincoln Iconic Beard -->
+                <path d="M69 110 C69 146, 131 146, 131 110 C131 135, 120 146, 100 147 C80 146, 69 135, 69 110 Z" fill="#27272a" stroke="#0f172a" stroke-width="2.5"/>
+
+                <!-- Eyes & Eyebrows -->
+                <ellipse cx="85" cy="98" rx="4.5" ry="6" fill="#0f172a"/>
+                <ellipse cx="115" cy="98" rx="4.5" ry="6" fill="#0f172a"/>
+                <circle cx="83" cy="96" r="1.5" fill="#ffffff"/>
+                <circle cx="113" cy="96" r="1.5" fill="#ffffff"/>
+                <path d="M78 88 C84 86, 92 88, 93 90" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M122 88 C116 86, 108 88, 107 90" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- Comic Smile -->
+                <path d="M90 118 C96 124, 104 124, 110 118" stroke="#0f172a" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                <!-- Historical Timeline Clock / Badge -->
+                <g transform="translate(135, 120)">
+                  <circle cx="15" cy="15" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                  <!-- Clock hands -->
+                  <line x1="15" y1="15" x2="15" y2="6" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="15" y1="15" x2="22" y2="15" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="15" cy="15" r="2.5" fill="#b45309"/>
+                </g>
+              </svg>
+              <div class="comic-bubble">⏳ No. 16 • 1861 - 1865</div>
+            </div>
+
+            <div class="game-card-body">
+              <div class="game-card-number">Game 02</div>
+              <h3 class="game-card-title">5 Presidents Flash Challenge</h3>
+              <p class="game-card-desc">
+                5 random presidents are picked each round. Fill in name, terms, start year, and end year with instant box-by-box checking.
+              </p>
+              <div class="game-card-footer">
+                <span class="card-action-btn btn-start-game" style="background: linear-gradient(135deg, #d97706, #f59e0b);">
+                  <span>Start 5-Flash Quiz</span> ➔
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- GAME 3: Deal the Deck -->
+          <a href="game3.html" class="game-card" id="card-game-3">
+            <span class="game-card-badge badge-active">Active • Play Now</span>
+            
+            <div class="game-card-media">
+              <!-- Comic Teddy Roosevelt SVG Figure -->
+              <svg class="comic-figure-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glow Circle -->
+                <circle cx="100" cy="100" r="85" fill="#065F46" fill-opacity="0.3"/>
+                <circle cx="100" cy="100" r="75" stroke="#10B981" stroke-width="3" stroke-dasharray="6 6"/>
+
+                <!-- Safari / Explorer Rough Rider Hat -->
+                <path d="M45 65 C45 35, 155 35, 155 65 L170 72 C170 72, 100 68, 30 72 Z" fill="#78350f" stroke="#0f172a" stroke-width="3.5"/>
+                <rect x="72" y="32" width="56" height="34" rx="6" fill="#92400e" stroke="#0f172a" stroke-width="3.5"/>
+                <rect x="72" y="55" width="56" height="8" fill="#f59e0b"/>
+
+                <!-- Jacket & Bandana -->
+                <path d="M40 185 C45 140, 80 135, 100 135 C120 135, 155 140, 160 185 Z" fill="#854d0e" stroke="#0f172a" stroke-width="4"/>
+                <path d="M85 142 L100 170 L115 142" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+
+                <!-- Face -->
+                <ellipse cx="100" cy="102" rx="38" ry="40" fill="#fed7aa" stroke="#0f172a" stroke-width="3.5"/>
+
+                <!-- Round Glasses (Pince-Nez) -->
+                <circle cx="83" cy="96" r="14" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="117" cy="96" r="14" fill="#ffffff" fill-opacity="0.3" stroke="#0f172a" stroke-width="3"/>
+                <line x1="97" y1="96" x2="103" y2="96" stroke="#0f172a" stroke-width="3"/>
+
+                <!-- Eyes behind glasses -->
+                <circle cx="83" cy="96" r="4.5" fill="#0f172a"/>
+                <circle cx="117" cy="96" r="4.5" fill="#0f172a"/>
+                <circle cx="81" cy="94" r="1.5" fill="#ffffff"/>
+                <circle cx="115" cy="94" r="1.5" fill="#ffffff"/>
+
+                <!-- Iconic Bushy Mustache -->
+                <path d="M72 118 C85 110, 98 120, 100 114 C102 120, 115 110, 128 118 C122 130, 105 130, 100 123 C95 130, 78 130, 72 118 Z" fill="#451a03" stroke="#0f172a" stroke-width="2.5"/>
+
+                <!-- Enthusiastic Big Smile with Teeth -->
+                <path d="M88 125 C92 134, 108 134, 112 125 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+
+                <!-- Trivia Question Mark / Magnifier Badge -->
+                <g transform="translate(135, 115)">
+                  <circle cx="16" cy="16" r="18" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                  <text x="16" y="24" font-family="'Outfit', sans-serif" font-size="22" font-weight="900" fill="#ffffff" text-anchor="middle">?</text>
+                </g>
+              </svg>
+              <div class="comic-bubble">🃏 Deal • Sort • Win</div>
+            </div>
+
+            <div class="game-card-body">
+              <div class="game-card-number">Game 03</div>
+              <h3 class="game-card-title">Deal the Deck</h3>
+              <p class="game-card-desc">
+                Deal five presidential cards, study AP US History facts, and arrange your hand from earliest to latest.
+              </p>
+              <div class="game-card-footer">
+                <span class="card-action-btn btn-start-game" style="background:linear-gradient(135deg,#059669,#10b981);">
+                  <span>Play Deal the Deck</span> ➔
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- GAME 4: White House Lockdown -->
+          <a href="game4.html" class="game-card" id="card-game-4">
+            <span class="game-card-badge badge-active">Active • Play Now</span>
+            <div class="game-card-media game4-card-media">
+              <div class="escape-art" aria-hidden="true"><span class="escape-lock">🔐</span><span class="escape-clock">⏱️</span><span class="escape-file">📜</span></div>
+              <div class="comic-bubble">🔒 60 Seconds • 8 Matches</div>
+            </div>
+            <div class="game-card-body">
+              <div class="game-card-number">Game 04</div>
+              <h3 class="game-card-title">White House Lockdown</h3>
+              <p class="game-card-desc">Race the clock: match four presidents with their terms and landmark policies or events to unlock the archive.</p>
+              <div class="game-card-footer"><span class="card-action-btn btn-start-game game4-start"><span>Start Escape Room</span> ➔</span></div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="container">
+      <div class="features-banner">
+        <a href="presidents.html" class="feature-item feature-item-link" id="feature-all-presidents" title="Explore complete data of all 46 presidents">
+          <div class="feature-icon-box">🏛️</div>
+          <div>
+            <h4 class="feature-title">All 46 Presidents <span style="color:var(--accent-gold); font-size:0.85rem;">➔</span></h4>
+            <p class="feature-desc">Complete database: dates, terms, events & trivia for review.</p>
+          </div>
+        </a>
+        <div class="feature-item">
+          <div class="feature-icon-box">💡</div>
+          <div>
+            <h4 class="feature-title">Smart Initials Hints</h4>
+            <p class="feature-desc">Get instant first & last name hints when you are stuck.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-box">⚡</div>
+          <div>
+            <h4 class="feature-title">Instant Scoring</h4>
+            <p class="feature-desc">Checks filled rows, shows correct, wrong, and blank totals.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon-box">💻</div>
+          <div>
+            <h4 class="feature-title">100% Offline Ready</h4>
+            <p class="feature-desc">Run on your laptop with zero internet dependencies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Preview Modal for Upcoming Games -->
+  <div class="preview-modal-backdrop" id="previewModalBackdrop" onclick="closePreviewModal(event)">
+    <div class="preview-modal" id="previewModal">
+      <div class="preview-modal-icon">🚀</div>
+      <h3 class="preview-modal-title" id="modalTitle">Game Title</h3>
+      <p class="preview-modal-desc" id="modalDesc">Description</p>
+      <div style="display:flex; gap:0.75rem; justify-content:center;">
+        <button class="btn btn-primary" onclick="closePreviewModal()">Got It!</button>
+        <a href="game1.html" class="btn btn-secondary">Play Game 1 Instead</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>US Presidents History Games • Designed for Local Hosting & Offline Practice</p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game 1: Presidents & Terms Table Quiz | PresidentWise</title>
+  <meta name="description" content="Fill in all 46 US presidents and their total terms with smart hint and show-me tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/game1.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <a href="index.html" class="brand" id="brand-logo">
+        <div class="brand-icon">🏛️</div>
+        <span>President<span style="color:var(--accent-gold)">Wise</span></span>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="back-link">← Back to Games Hub</a>
+        <button class="icon-btn" id="theme-toggle" title="Toggle Theme" aria-label="Toggle theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Game Header -->
+    <section class="game-header">
+      <div class="game-header-top">
+        <div class="game-title-group">
+          <span style="color:var(--accent-gold); font-size:0.85rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em;">Game 01</span>
+          <h1>Presidents & Terms Table Quiz</h1>
+        </div>
+        <div class="game-top-actions">
+          <button class="btn btn-reset" id="btnResetTable">🔄 Reset Table</button>
+          <button class="btn-check-main" id="btnCheckTop">
+            <span>✓ Check Answers</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instructions banner -->
+      <div class="game-instructions-card">
+        <div class="instruction-text">
+          💡 <strong>How to play:</strong> Fill in the <strong>President Name</strong> and <strong>Total Terms</strong> for each row. Click any row and use the floating <strong>Hint</strong> button for name initials or <strong>Show Me</strong> to reveal. Blank rows are ignored when checking answers.
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Table Section -->
+    <div class="table-container">
+      <table class="quiz-table" id="quizTable">
+        <thead>
+          <tr>
+            <th class="col-num">No.</th>
+            <th class="col-name">President Name</th>
+            <th class="col-terms">Total Terms</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="quizTableBody">
+          <!-- Dynamically populated 46 rows via game1.js -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bottom Action Bar with Dual Check Answer Button -->
+    <div class="table-bottom-actions">
+      <a href="index.html" class="btn btn-secondary">← Back to Hub</a>
+      <button class="btn-check-main" id="btnCheckBottom" style="padding: 0.9rem 2.5rem; font-size: 1.05rem;">
+        <span>✓ Check Answers</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Quick Actions Toolbar (Pinned Bottom for Focused Row) -->
+  <div class="floating-toolbar-container">
+    <div class="floating-toolbar" id="floatingToolbar">
+      <div class="toolbar-info">
+        <span class="toolbar-active-badge" id="activeRowBadge">Row #1</span>
+        <span>Quick Actions:</span>
+      </div>
+      <button class="btn-toolbar btn-toolbar-hint" id="btnToolbarHint" title="Show First & Last Name Initials">
+        <span>💡 Hint (Initials)</span>
+      </button>
+      <button class="btn-toolbar btn-toolbar-show" id="btnToolbarShow" title="Reveal Answer for this Row">
+        <span>👁️ Show Me</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Results Square Popup Modal -->
+  <div class="results-modal-backdrop" id="resultsModalBackdrop">
+    <div class="results-square-card" id="resultsSquareCard">
+      <div class="results-icon" id="modalResultsIcon">🏆</div>
+      <h2 class="results-title" id="modalResultsTitle">Score Summary</h2>
+      <div class="results-score-pill" id="modalScorePill">Attempted: 0 / 46</div>
+
+      <!-- 4-Stat Square Breakdown Grid -->
+      <div class="stats-grid">
+        <div class="stat-box stat-box-correct">
+          <span class="stat-value" id="modalCountCorrect">0</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat-box stat-box-wrong">
+          <span class="stat-value" id="modalCountWrong">0</span>
+          <span class="stat-label">Wrong</span>
+        </div>
+        <div class="stat-box stat-box-blank">
+          <span class="stat-value" id="modalCountBlank">0</span>
+          <span class="stat-label">Blank</span>
+        </div>
+        <div class="stat-box stat-box-showme">
+          <span class="stat-value" id="modalCountShowMe">0</span>
+          <span class="stat-label">Show Me Used</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeResultsModal()" style="width:100%;">
+          Review Table
+        </button>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem;">
+          <button class="btn btn-secondary" onclick="window.location.reload()">
+            Try Again
+          </button>
+          <a href="index.html" class="btn btn-secondary">
+            Back to Hub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>PresidentWise • Master all 46 US Presidents</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/game1.js"></script>
+</body>
+</html>
